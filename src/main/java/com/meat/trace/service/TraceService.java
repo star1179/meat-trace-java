@@ -27,7 +27,13 @@ public class TraceService {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--headless=new");
         options.addArguments("--window-size=1920,1080");
-        options.addArguments("--disable-blink-features=AutomationControlled");
+
+        // [추가] 화질 개선 핵심 옵션: 기기 배율을 2배로 높임 (레티나 효과)
+        options.addArguments("--force-device-scale-factor=2");
+        options.addArguments("--high-dpi-support=1");
+
+        // [추가] 폰트가 깨지지 않게 부드럽게 렌더링
+        options.addArguments("--disable-font-subpixel-positioning");
 
         WebDriver driver = new ChromeDriver(options);
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
