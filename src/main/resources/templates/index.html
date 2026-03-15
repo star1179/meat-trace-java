@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>축산물 이력조회 서비스</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 100px; background-color: #f0f2f5; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+        input { width: 100%; padding: 10px; margin: 15px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .msg { color: #28a745; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>이력번호 조회 봇</h2>
+    <form action="/api/trace" method="post">
+        <input type="text" name="traceNo" placeholder="이력번호 12자리 입력" required>
+        <button type="submit">조회 시작</button>
+    </form>
+    <div th:if="${param.success}" class="msg">작업이 완료되었습니다!</div>
+</div>
+</body>
+</html>
